@@ -32,14 +32,14 @@ export function Navbar() {
                     <Link
                         href="/"
                         onClick={closeMobileMenu}
-                        className="flex items-center gap-3 text-lg font-bold text-slate-900 transition-colors hover:text-teal-600 dark:text-white dark:hover:text-teal-400"
+                        className="flex items-center gap-2 sm:gap-3 text-sm sm:text-lg font-bold text-slate-900 transition-colors hover:text-teal-600 dark:text-white dark:hover:text-teal-400"
                     >
                         <Image
                             src="/light-logo.svg"
                             alt="Logo"
                             width={32}
                             height={32}
-                            className="dark:hidden"
+                            className="h-6 w-6 sm:h-8 sm:w-8 dark:hidden"
                             priority
                         />
                         <Image
@@ -47,7 +47,7 @@ export function Navbar() {
                             alt="Logo"
                             width={32}
                             height={32}
-                            className="hidden dark:block"
+                            className="hidden h-6 w-6 sm:h-8 sm:w-8 dark:block"
                             priority
                         />
                         Erick Garcia
@@ -79,16 +79,17 @@ export function Navbar() {
                     </nav>
 
                     {/* Mobile Menu Button + Resume + Theme Toggle */}
-                    <div className="flex items-center gap-2 lg:hidden">
+                    <div className="flex items-center gap-1 sm:gap-2 lg:hidden">
                         <a
                             href="/Erick_Garcia_Resume.pdf"
                             download
-                            className="flex items-center gap-1 rounded-md px-3 py-1 text-xs font-medium text-teal-600 transition-colors hover:bg-teal-50 dark:text-teal-400 dark:hover:bg-teal-950/30"
+                            aria-label="Download resume"
+                            className="flex items-center gap-1 rounded-md px-2 sm:px-3 py-1 text-xs font-medium text-teal-600 transition-colors hover:bg-teal-50 dark:text-teal-400 dark:hover:bg-teal-950/30"
                         >
                             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                             </svg>
-                            Resume
+                            <span className="hidden sm:inline">Resume</span>
                         </a>
                         <ThemeToggle />
                         <button

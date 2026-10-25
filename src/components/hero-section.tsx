@@ -58,10 +58,10 @@ export default function HeroSection() {
                 {/* Top Section - Profile + Top Tech Cards */}
                 <div className="grid gap-4 lg:grid-cols-[65%_auto] lg:grid-rows-4 mb-4 ">
                     {/* Left Column - Profile Box */}
-                    <ScrollReveal className="surface p-8 flex flex-col row-span-3" delay={0}>
-                        <div className="flex items-start justify-between gap-4 mb-6">
-                            <div>
-                                <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">
+                    <ScrollReveal className="surface p-6 sm:p-8 flex flex-col row-span-3 min-w-0" delay={0}>
+                        <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-6">
+                            <div className="min-w-0">
+                                <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
                                     Erick Garcia
                                 </h1>
                                 <p className="text-teal-600 dark:text-teal-400 font-medium text-sm">
@@ -90,7 +90,7 @@ export default function HeroSection() {
                                 className="w-full h-auto"
                             />
                         </div>
-                        <div className="flex gap-3">
+                        <div className="flex flex-wrap gap-3">
                             <Link
                                 href="/projects"
                                 className="rounded-lg bg-teal-600 px-4 py-2 text-xs font-medium text-white transition-all hover:bg-teal-700"
@@ -140,7 +140,7 @@ export default function HeroSection() {
                         <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-4">
                             Experience
                         </h3>
-                        <div className="flex gap-6 text-2xl">
+                        <div className="grid grid-cols-3 gap-3 sm:gap-6 text-2xl">
                             {experienceStats.map((stat) => (
                                 <div key={stat.label} className="">
                                     <div className="font-extrabold text-slate-900 dark:text-white">

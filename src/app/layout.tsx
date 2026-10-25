@@ -1,7 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { site } from "@/lib/site";
+
+const ibmPlexMono = IBM_Plex_Mono({
+    subsets: ["latin"],
+    weight: ["400", "500", "600", "700"],
+    variable: "--font-ibm-plex-mono",
+    display: "swap",
+    fallback: ["Courier New", "monospace"],
+});
 
 export const viewport: Viewport = {
     width: "device-width",
@@ -71,7 +80,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" className={ibmPlexMono.variable} suppressHydrationWarning>
             <body className="bg-white text-slate-900 dark:bg-[#0f0f1e] dark:text-slate-50">
                 <ThemeProvider>{children}</ThemeProvider>
             </body>

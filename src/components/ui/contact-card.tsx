@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const valueTextVariants = cva("mt-1 font-semibold", {
+const valueTextVariants = cva("mt-1 break-words font-semibold", {
     variants: {
         variant: {
             teal: "text-teal-700 dark:text-teal-300",
@@ -31,12 +31,12 @@ export function ContactCard({
 }: ContactCardProps) {
     const content = (
         <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-teal-100 dark:bg-teal-900/30">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-teal-100 dark:bg-teal-900/30">
                 <div className="h-6 w-6 text-teal-600 dark:text-teal-400">
                     {icon}
                 </div>
             </div>
-            <div>
+            <div className="min-w-0">
                 <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
                     {label}
                 </p>
@@ -46,7 +46,7 @@ export function ContactCard({
     );
 
     const wrapperClass =
-        "surface p-7 transition-all hover:shadow-lg";
+        "surface min-w-0 p-7 transition-all hover:shadow-lg";
 
     if (href) {
         return (
