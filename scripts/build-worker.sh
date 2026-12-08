@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 # Give Vercel's local build the same project metadata as next-on-pages.
 mkdir -p .vercel
 if [[ ! -e .vercel/project.json ]]; then
-    printf '%s\n' '{"projectId":"_","orgId":"_","settings":{"framework":"nextjs"}}' > .vercel/project.json
+    printf '%s\n' '{"projectId":"_","orgId":"_","settings":{"framework":"nextjs","buildCommand":"env -u NODE_OPTIONS pnpm run build"}}' > .vercel/project.json
 fi
 
 export CI=1 NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 VERCEL_TELEMETRY_DISABLED=1
