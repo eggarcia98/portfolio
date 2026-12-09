@@ -106,13 +106,6 @@ const fallbackPersonalProjects: Project[] = [
         ],
         href: "/projects/personal/los-guayacos",
     },
-    {
-        title: "Orca-Gentle-AI Control Plane",
-        summary: "System to manage and develop projects using AI.",
-        impact: "AI-assisted project control plane",
-        tags: ["AI", "Project Management", "Automation", "SDD", "Orca", "Gentle-AI"],
-        href: "/projects/personal/orca-gentle-ai-control-plane",
-    },
 ];
 
 const projectSelect = [
@@ -133,7 +126,7 @@ const fallbackProjectsByType: Record<ProjectType, Project[]> = {
 
 function getSupabaseProjectsEndpoint() {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const anonKey = process.env.SUPABASE_ANON_KEY;
 
     if (!supabaseUrl || !anonKey) {
         return null;
