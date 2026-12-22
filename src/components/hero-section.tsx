@@ -1,179 +1,72 @@
 import Link from "next/link";
-import Image from "next/image";
-import { Code, Database, Cloud, Wrench, Download, Palette } from "lucide-react";
-import { ScrollReveal } from "@/components/scroll-reveal";
+import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
 
-const techStacks = [
-    {
-        name: "Backend",
-        icon: Code,
-        technologies: ["TypeScript", "Node.js", "Python"],
-    },
-    {
-        name: "Databases",
-        icon: Database,
-        technologies: ["PostgreSQL", "MySQL", "Redis"],
-    },
-    {
-        name: "Cloud",
-        icon: Cloud,
-        technologies: ["Docker", "GCP", "CI/CD"],
-    },
-    {
-        name: "Tools",
-        icon: Wrench,
-        technologies: ["Git", "REST APIs", "Linux"],
-    },
-    {
-        name: "Frontend",
-        icon: Palette,
-        technologies: ["TailwindCSS", "Component-Based UI", "Responsive UI"],
-    },
-];
-
-const experienceStats = [
-    {
-        label: "Years Developing",
-        value: "3+",
-    },
-    {
-        label: "Major Projects",
-        value: "4",
-    },
-    {
-        label: "System Uptime",
-        value: "99%",
-    },
-];
+function IntegrationDrawing() {
+    return (
+        <svg viewBox="0 0 560 320" role="img" aria-labelledby="integration-title integration-description">
+            <title id="integration-title">From analyzer to structured data</title>
+            <desc id="integration-description">A lab analyzer sends an HL7 message to the Cloud Run proxy. The proxy parses and validates the message and emits JSON.</desc>
+            <defs>
+                <pattern id="drawing-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M20 0H0V20" fill="none" stroke="currentColor" strokeOpacity=".12" />
+                </pattern>
+            </defs>
+            <path d="M0 0h560v320H0z" fill="url(#drawing-grid)" />
+            <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+                <path d="M19 29V19h10m502 0h10v10M19 291v10h10m502 0h10v-10" />
+                <path d="M28 164h504" strokeDasharray="3 6" opacity=".4" />
+                <path d="M49 112h112v104H49z" className="diagram-fill" />
+                <path d="m49 112 16-13h112v104l-16 13m0-104 16-13M69 128h65v34H69zM55 216v9h15v-9m72 0v9h15v-9" />
+                <path d="M76 146h10l5-9 8 17 7-12h17" className="diagram-accent" />
+                <path d="M69 179h64m-64 8h64m-64 8h64" />
+                <path d="M230 102h112v124H230z" className="diagram-fill" />
+                <path d="m230 102 13-12h112v124l-13 12m0-124 13-12M250 123h72v82h-72zM250 142h72m-72 22h72m-72 22h72" />
+                <path d="M261 132h12m-12 21h24m-24 22h17m-17 21h22" className="diagram-accent" />
+                <path d="M416 107h64l29 29v91h-93z" className="diagram-fill" />
+                <path d="M480 107v29h29m-76 48h58m-58 13h45m-45 13h58" />
+                <path d="M448 151h-4v6l-5 4 5 4v6h4m16-20h4v6l5 4-5 4v6h-4" className="diagram-accent" />
+                <path d="M177 164h53m-7-6 7 6-7 6m132-6h61m-7-6 7 6-7 6" className="diagram-accent" strokeWidth="2" />
+                <path d="M105 79v-21h359v21m-178-21v17" strokeDasharray="3 4" />
+            </g>
+            <g className="diagram-label" textAnchor="middle">
+                <text x="105" y="254">LAB ANALYZER</text>
+                <text x="286" y="254">CLOUD RUN PROXY</text>
+                <text x="462" y="254">JSON OUTPUT</text>
+                <text x="203" y="151" className="diagram-text-accent">HL7</text>
+            </g>
+            <g className="diagram-label diagram-text-accent" textAnchor="middle">
+                <text x="105" y="49">01</text>
+                <text x="286" y="49">02</text>
+                <text x="462" y="49">03</text>
+            </g>
+        </svg>
+    );
+}
 
 export default function HeroSection() {
     return (
-        <section className="relative pt-12 pb-12 lg:pt-14 lg:pb-14 bg-linear-to-b from-slate-50/50 to-transparent dark:from-slate-900/30 dark:to-transparent">
-            {/* Background decoration */}
-            <div className="absolute inset-0 -z-10 overflow-hidden">
-                <div className="absolute left-[50%] top-0 h-125 w-125 -translate-x-1/2 rounded-full bg-teal-500/5 blur-3xl"></div>
-            </div>
-
-            <div className="mx-auto max-w-6xl">
-                {/* Top Section - Profile + Top Tech Cards */}
-                <div className="grid gap-4 lg:grid-cols-[65%_auto] lg:grid-rows-4 mb-4 ">
-                    {/* Left Column - Profile Box */}
-                    <ScrollReveal className="surface p-8 flex flex-col row-span-3" delay={0}>
-                        <div className="flex items-start justify-between gap-4 mb-6">
-                            <div>
-                                <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">
-                                    Erick Garcia
-                                </h1>
-                                <p className="text-teal-600 dark:text-teal-400 font-medium text-sm">
-                                    Backend Engineer
-                                </p>
-                            </div>
-                            <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 dark:border-teal-900/30 dark:bg-teal-900/20 whitespace-nowrap">
-                                <div className="h-2 w-2 animate-pulse rounded-full bg-teal-600 dark:bg-teal-400"></div>
-                                <span className="text-xs font-medium text-teal-700 dark:text-teal-300">
-                                    Open to work
-                                </span>
-                            </div>
-                        </div>
-                        <p className="text-sm lg:text-base font-light text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
-                            Crafting production-grade systems with TypeScript,
-                            Python, and modern cloud infrastructure. I
-                            specialize in database optimization, scalable APIs,
-                            and building systems that prioritize reliability.
-                        </p>
-                        <div className="mb-6 w-full max-w-sm mx-auto">
-                            <Image
-                                src="/arch.png"
-                                alt="Architecture Diagram"
-                                width={300}
-                                height={300}
-                                className="w-full h-auto"
-                            />
-                        </div>
-                        <div className="flex gap-3">
-                            <Link
-                                href="/projects"
-                                className="rounded-lg bg-teal-600 px-4 py-2 text-xs font-medium text-white transition-all hover:bg-teal-700"
-                            >
-                                Projects
-                            </Link>
-                            <Link
-                                href="/contact"
-                                className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-medium text-slate-700 transition-all hover:bg-slate-50 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800"
-                            >
-                                Get in Touch
-                            </Link>
-                        </div>
-                    </ScrollReveal>
-
-                    {/* Tech Cards Stacked */}
-                    <div className="flex flex-col gap-4 row-span-4">
-                        {techStacks.map((stack, index) => (
-                            <ScrollReveal
-                                key={stack.name}
-                                className="surface p-6 w-full"
-                                delay={80 + index * 90}
-                            >
-                                <div className="flex items-center gap-3 mb-4">
-                                    <stack.icon className="h-5 w-5 dark:text-teal-400" />
-                                    <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-700 dark:text-slate-200">
-                                        {stack.name}
-                                    </h3>
-                                </div>
-
-                                <div className="flex flex-wrap gap-2">
-                                    {stack.technologies.map((t) => (
-                                        <span
-                                            key={t}
-                                            className="chip text-xs h-fit"
-                                        >
-                                            {t}
-                                        </span>
-                                    ))}
-                                </div>
-                            </ScrollReveal>
-                        ))}
-                    </div>
-
-                    {/* Experience Stats */}
-                    <ScrollReveal className="surface p-6" delay={420}>
-                        <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-4">
-                            Experience
-                        </h3>
-                        <div className="flex gap-6 text-2xl">
-                            {experienceStats.map((stat) => (
-                                <div key={stat.label} className="">
-                                    <div className="font-extrabold text-slate-900 dark:text-white">
-                                        {stat.value}
-                                    </div>
-                                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                                        {stat.label}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-                    </ScrollReveal>
+        <section className="home-hero" aria-labelledby="home-title">
+            <div className="home-intro">
+                <p className="annotation accent">Backend engineer / Brisbane, AU</p>
+                <h1 id="home-title">Erick<br />Garcia<span className="name-stop" aria-hidden="true">.</span></h1>
+                <p className="intro-description">
+                    I build and support the software behind healthcare integrations, live database migrations, and cloud deployments.
+                </p>
+                <div className="hero-actions">
+                    <Link href="/projects" className="action-button">Explore work <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                    <a href="/Erick_Garcia_Resume.pdf" className="text-link" download>Résumé <ArrowDownToLine size={16} aria-hidden="true" /></a>
                 </div>
-
-                {/* Download Resume Card */}
-                <ScrollReveal delay={520}>
-                    <a
-                        href="/Erick_Garcia_Resume.pdf"
-                        download
-                        className="surface p-2 group flex items-center justify-center gap-4 rounded-lg bg-teal-600 text-white font-medium text-xs transition-all hover:bg-teal-700 dark:bg-teal-600 dark:hover:bg-teal-700 mb-4"
-                    >
-                        <Download className="h-5 w-5 shrink-0" />
-                        <div className="flex">
-                            <p className="text-xs font-semibold ">
-                                Download Resume
-                            </p>
-                            <div className="text-xs text-slate-300">
-                                &nbsp;-&nbsp;PDF • 2MB
-                            </div>
-                        </div>
-                    </a>
-                </ScrollReveal>
+                <p className="availability annotation"><span aria-hidden="true" /> Open to local and remote opportunities</p>
             </div>
+
+            <figure className="hero-figure">
+                <div className="figure-heading annotation"><span>Fig. 01</span><span>Healthcare integration</span></div>
+                <IntegrationDrawing />
+                <figcaption>
+                    <span>From lab analyzer to structured data.</span>
+                    <Link href="/projects/hl7-proxy" className="text-link">Read case study <ArrowUpRight size={15} aria-hidden="true" /></Link>
+                </figcaption>
+            </figure>
         </section>
     );
 }

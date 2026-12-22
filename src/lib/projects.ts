@@ -106,6 +106,13 @@ const fallbackPersonalProjects: Project[] = [
         ],
         href: "/projects/personal/los-guayacos",
     },
+    {
+        title: "Orca-Gentle-AI Control Plane",
+        summary:
+            "Coordinates planning, implementation, verification, and human approval in AI-assisted software development.",
+        tags: ["AI", "Automation", "Project management"],
+        href: "/projects/personal/orca-gentle-ai-control-plane",
+    },
 ];
 
 const projectSelect = [

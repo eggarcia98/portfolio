@@ -51,6 +51,8 @@ export default function OdooMiddlewareCaseStudy() {
             <h2>Architecture</h2>
             <DiagramCard
                 src="/diagrams/odoo_sync.svg"
+                width={1059}
+                height={570}
                 alt="Odoo Middleware Architecture Diagram"
             />
 

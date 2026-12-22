@@ -1,49 +1,24 @@
-import { Footer } from "@/components/footer";
-import { Navbar } from "@/components/navbar";
-import { BackLink } from "@/components/ui/back-link";
-import { PageHeader } from "@/components/ui/page-header";
-import { ProjectCard } from "@/components/ui/project-card";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { ProjectIndex } from "@/components/project-index";
 import { getPersonalProjects } from "@/lib/projects";
 
+export const metadata: Metadata = { title: "Personal projects" };
+
 export default async function PersonalProjectsPage() {
-    const personalProjects = await getPersonalProjects();
+    const projects = await getPersonalProjects();
 
     return (
-        <div className="min-h-dvh">
-            <Navbar />
-
-            <main className="container-page py-16 lg:py-24">
-                <div className="max-w-4xl">
-                    <BackLink href="/projects">Back to project modules</BackLink>
-
-                    <PageHeader
-                        eyebrow="Module 02"
-                        title="Personal Projects"
-                        description="Independent builds for experimentation, learning, and exploring new ideas."
-                        className="mt-6"
-                    />
-                </div>
-
-                {personalProjects.length > 0 ? (
-                    <div className="mt-12 grid gap-6 lg:grid-cols-2">
-                        {personalProjects.map((project) => (
-                            <ProjectCard
-                                key={project.href}
-                                variant="personal"
-                                {...project}
-                            />
-                        ))}
-                    </div>
-                ) : (
-                    <section className="surface mt-12 border-dashed p-8 lg:p-10">
-                        <p className="text-sm font-light leading-relaxed text-slate-600 dark:text-slate-300">
-                            Personal projects will appear here soon.
-                        </p>
-                    </section>
-                )}
-            </main>
-
-            <Footer />
-        </div>
+        <main id="main-content" className="container-page interior-page">
+            <header className="interior-heading">
+                <Link href="/projects" className="text-link return-link"><ArrowLeft size={16} aria-hidden="true" /> All projects</Link>
+                <h1>Personal projects</h1>
+                <p>Independent projects from the home server to the web.</p>
+            </header>
+            <section aria-label="Personal project index">
+                <ProjectIndex projects={projects} heading="h2" />
+            </section>
+        </main>
     );
 }

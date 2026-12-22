@@ -16,10 +16,10 @@ export default function OpenGraphImage() {
                     justifyContent: "center",
                     padding: "80px",
                     background:
-                        "linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)",
+                        "#f6f3e9",
                     fontFamily:
                         'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial',
-                    color: "#0f172a",
+                    color: "#182a27",
                 }}
             >
                 {/* Accent bar */}
@@ -30,7 +30,7 @@ export default function OpenGraphImage() {
                         left: 0,
                         right: 0,
                         height: "10px",
-                        background: "#0d9488", // teal-600
+                        background: "#b5351d",
                     }}
                 />
 
@@ -55,13 +55,13 @@ export default function OpenGraphImage() {
                         style={{
                             fontSize: 30,
                             fontWeight: 600,
-                            color: "#0f766e",
+                            color: "#b5351d",
                         }}
                     >
                         Software Engineer · Cloud & Networking
                     </div>
 
-                    <div style={{ fontSize: 24, color: "#334155" }}>
+                    <div style={{ fontSize: 24, color: "#4f6058" }}>
                         Linux · Docker · Cloudflare · GCP
                     </div>
 
@@ -70,7 +70,7 @@ export default function OpenGraphImage() {
                         style={{
                             marginTop: 30,
                             fontSize: 20,
-                            color: "#64748b",
+                            color: "#4f6058",
                         }}
                     >
                         Case studies · Projects · Contact

@@ -47,6 +47,8 @@ export default function Hl7ProxyCaseStudy() {
             <h2>Architecture</h2>
             <DiagramCard
                 src="/diagrams/hl7_parser.svg"
+                width={1117}
+                height={839}
                 alt="HL7 Proxy Architecture Diagram"
             />
 

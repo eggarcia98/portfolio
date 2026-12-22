@@ -1,97 +1,50 @@
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
-import { PageHeader } from "@/components/ui/page-header";
-import Link from "next/link";
-
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
     title: "About",
-    description: `About ${site.name} — software engineering with cloud and networking foundations.`,
-    openGraph: {
-        title: `About | ${site.name}`,
-        description: `About ${site.name} — software engineering with cloud and networking foundations.`,
-        url: `${site.url}/about`,
-    },
+    description: `About ${site.name} and his work in backend engineering, cloud, and networking.`,
+    alternates: { canonical: "/about" },
 };
+
+const skills = [
+    ["Backend", "TypeScript, Node.js, Python, SQL, REST APIs"],
+    ["Data", "PostgreSQL, MySQL, Redis, query optimization"],
+    ["Infrastructure", "Docker, Google Cloud, CI/CD, Linux, networking"],
+    ["Frontend", "Next.js, Tailwind CSS, responsive component design"],
+];
 
 export default function AboutPage() {
     return (
-        <div className="min-h-dvh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-50">
-            <Navbar />
-            <main className="container-page py-16 lg:py-24">
-                <PageHeader
-                    eyebrow="About Me"
-                    title="Backend engineer building reliable systems"
-                />
-
-                <div className="mt-12 grid gap-12 lg:grid-cols-3 lg:gap-16">
-                    <section className="lg:col-span-2">
-                        <p className="lead">
-                            I'm Erick Garcia, a backend engineer focused on production reliability, cloud deployments, and database performance. I've built systems handling healthcare integrations, ERP middleware, and live database migrations without downtime.
-                        </p>
-
-                        <p className="lead mt-6">
-                            2+ years building and supporting production systems at scale. Comfortable across the stack: TypeScript/Node, PostgreSQL optimization, Docker, Google Cloud, and networking fundamentals. Currently studying Telecommunications Engineering.
-                        </p>
-
-                        <div className="mt-10 flex flex-wrap gap-4">
-                            <Link
-                                href="/projects"
-                                className="btn btn-primary"
-                            >
-                                View Projects
-                            </Link>
-                            <Link
-                                href="/contact"
-                                className="btn btn-secondary"
-                            >
-                                Get in Touch
-                            </Link>
-                        </div>
-                    </section>
-
-                    <aside className="space-y-8">
-                        <div className="surface p-6">
-                            <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                                Core Skills
-                            </h2>
-                            <ul className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
-                                <li className="flex items-start">
-                                    <span className="mr-2 text-teal-600 dark:text-teal-400">•</span>
-                                    <span>Backend (TypeScript, Node, Python, SQL)</span>
-                                </li>
-                                <li className="flex items-start">
-                                    <span className="mr-2 text-teal-600 dark:text-teal-400">•</span>
-                                    <span>Databases (PostgreSQL, MySQL optimization)</span>
-                                </li>
-                                <li className="flex items-start">
-                                    <span className="mr-2 text-teal-600 dark:text-teal-400">•</span>
-                                    <span>Cloud & DevOps (Docker, GCP, CI/CD)</span>
-                                </li>
-                                <li className="flex items-start">
-                                    <span className="mr-2 text-teal-600 dark:text-teal-400">•</span>
-                                    <span>Production troubleshooting & reliability</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div className="surface p-6">
-                            <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                                Location
-                            </h2>
-                            <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">
-                                Brisbane, Australia
-                            </p>
-                            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                                Open to remote opportunities
-                            </p>
-                        </div>
-                    </aside>
-                </div>
-            </main>
-            <Footer />
-        </div>
+        <main id="main-content" className="container-page interior-page">
+            <header className="interior-heading">
+                <p className="annotation accent">About / Erick Garcia</p>
+                <h1>Backend engineering and infrastructure</h1>
+            </header>
+            <div className="about-grid">
+                <section aria-label="Biography" className="about-bio">
+                    <p>I&apos;m a backend engineer based in Brisbane, Australia. I work on production reliability, cloud deployments, and database performance.</p>
+                    <p>My projects include turning laboratory analyzer messages into usable healthcare data, syncing ERP systems, and migrating a live production database with no downtime.</p>
+                    <p>I&apos;m currently studying Telecommunications Engineering, which complements my work on Linux, cloud services, and networks.</p>
+                    <div className="hero-actions">
+                        <Link className="action-button" href="/contact">Get in touch <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                        <a className="text-link" href="/Erick_Garcia_Resume.pdf" download>Résumé <ArrowDownToLine size={16} aria-hidden="true" /></a>
+                    </div>
+                </section>
+                <section className="skills-section" aria-labelledby="skills-title">
+                    <h2 id="skills-title">Tools &amp; disciplines</h2>
+                    <dl>
+                        {skills.map(([area, tools]) => (
+                            <div key={area}>
+                                <dt className="annotation">{area}</dt>
+                                <dd>{tools}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </section>
+            </div>
+        </main>
     );
 }

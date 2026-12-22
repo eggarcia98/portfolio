@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/source-serif-4";
+import "@fontsource-variable/ibm-plex-sans";
+import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./globals.css";
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import { site } from "@/lib/site";
 
@@ -72,8 +77,12 @@ export default function RootLayout({
 }) {
     return (
         <html lang="en" suppressHydrationWarning>
-            <body className="bg-white text-slate-900 dark:bg-[#0f0f1e] dark:text-slate-50">
-                <ThemeProvider>{children}</ThemeProvider>
+            <body>
+                <ThemeProvider>
+                    <Navbar />
+                    {children}
+                    <Footer />
+                </ThemeProvider>
             </body>
         </html>
     );

@@ -1,11 +1,12 @@
 import { CaseStudy } from "@/components/case-study";
+import Image from "next/image";
 import { Github, Globe } from "lucide-react";
 
 export default function LosGuayacosPage() {
     return (
         <CaseStudy
             title="Los Guayacos — Restaurant Business"
-            subtitle="Restaurant Web Presence & Online Presence"
+            subtitle="Restaurant website and account management"
             backHref="/projects/personal"
             stack={["Next.js", "TypeScript", "Cloudflare Pages", "Supabase", "Authentication"]}
         >
@@ -15,16 +16,16 @@ export default function LosGuayacosPage() {
             </p>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_10rem] sm:gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
-                <figure className="overflow-hidden rounded-lg bg-white dark:bg-slate-900/40 sm:flex sm:h-72 sm:items-center sm:justify-center lg:h-96">
-                    <img
+                <figure className="case-screenshot overflow-hidden sm:flex sm:h-72 sm:items-center sm:justify-center lg:h-96">
+                    <Image unoptimized width={2256} height={1470}
                         src="/diagrams/los-guayacos/web.png"
                         alt="Los Guayacos web version"
                         className="block h-auto w-full sm:h-full sm:w-full sm:object-contain"
                     />
                 </figure>
 
-                <figure className="overflow-hidden rounded-lg bg-white dark:bg-slate-900/40 sm:flex sm:h-72 sm:items-center sm:justify-center lg:h-96">
-                    <img
+                <figure className="case-screenshot overflow-hidden sm:flex sm:h-72 sm:items-center sm:justify-center lg:h-96">
+                    <Image unoptimized width={1136} height={2228}
                         src="/diagrams/los-guayacos/mobile.png"
                         alt="Los Guayacos mobile version"
                         className="mx-auto block h-auto w-full max-w-sm sm:h-full sm:w-full sm:max-w-none sm:object-contain"
@@ -37,16 +38,16 @@ export default function LosGuayacosPage() {
                     href="https://preview.food-order-system.pages.dev"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md bg-teal-600 px-4 py-2 text-sm font-medium text-white no-underline transition-colors hover:bg-teal-700 hover:no-underline"
+                    className="action-button"
                 >
                     <Globe className="h-4 w-4" />
-                    Try it!
+                    Open demo
                 </a>
                 <a
                     href="https://github.com/eggarcia98/food-order-system"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700 no-underline transition-colors hover:bg-slate-200 hover:no-underline dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                    className="text-link"
                 >
                     <Github className="h-4 w-4" />
                     View on GitHub

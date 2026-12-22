@@ -1,13 +1,10 @@
 import { CaseStudy } from "@/components/case-study";
-import { ServiceImageGallery } from "@/components/service-image-gallery";
+import { ServiceImageGallery, type ServiceImage } from "@/components/service-image-gallery";
 
 type Service = {
     name: string;
     description: string;
-    screenshots?: {
-        src: string;
-        alt: string;
-    }[];
+    screenshots?: ServiceImage[];
     ciCdSteps?: string[];
     github?: string;
 };
@@ -21,14 +18,20 @@ const services: Service[] = [
             {
                 src: "/diagrams/portainer/capture1.png",
                 alt: "Portainer",
+                width: 2458,
+                height: 1758,
             },
             {
                 src: "/diagrams/portainer/capture2.png",
                 alt: "Portainer",
+                width: 2458,
+                height: 1758,
             },
             {
                 src: "/diagrams/portainer/capture3.png",
                 alt: "Portainer",
+                width: 2458,
+                height: 1758,
             },
         ],
     },
@@ -40,14 +43,20 @@ const services: Service[] = [
             {
                 src: "/diagrams/nextcloud/capture1.png",
                 alt: "Nextcloud",
+                width: 2256,
+                height: 1470,
             },
             {
                 src: "/diagrams/nextcloud/capture2.png",
                 alt: "Nextcloud",
+                width: 2048,
+                height: 1334,
             },
             {
                 src: "/diagrams/nextcloud/capture3.png",
                 alt: "Nextcloud",
+                width: 2256,
+                height: 1470,
             },
         ],
     },
@@ -103,7 +112,7 @@ export default function HomeServerPage() {
                 {services.map((service) => (
                     <div
                         key={service.name}
-                        className="rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden"
+                        className="service-panel"
                     >
                         {/* Service Screenshot */}
                         {service.screenshots && service.screenshots.length > 0 ? (
@@ -114,26 +123,26 @@ export default function HomeServerPage() {
                         ) : null}
 
                         {/* Service Details */}
-                        <div className="border-t border-slate-200 px-6 py-4 dark:border-slate-700">
-                            <h3 className="mb-0! mt-0! text-xl font-bold text-slate-900 dark:text-white">
+                        <div className="service-panel-content">
+                            <h3 className="mb-0! mt-0! text-xl">
                                 {service.name}
                             </h3>
-                            <p className="mb-0! mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                            <p className="mb-0! mt-2 leading-relaxed">
                                 {service.description}
                             </p>
 
                             {service.ciCdSteps && service.ciCdSteps.length > 0 ? (
-                                <div className="mt-4 rounded-md border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-700 dark:bg-slate-800/40">
-                                    <p className="m-0 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                <div className="case-callout mt-4">
+                                    <p className="annotation accent">
                                         CI/CD Flow
                                     </p>
-                                    <ol className="mb-0 mt-3 list-none space-y-2 p-0 text-sm text-slate-700 dark:text-slate-200">
+                                    <ol className="mb-0 mt-3 list-none space-y-2 p-0 text-sm">
                                         {service.ciCdSteps.map((step, index) => (
                                             <li
                                                 key={`${service.name}-cicd-${index}`}
                                                 className="flex items-start gap-2"
                                             >
-                                                <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-semibold text-teal-700 dark:bg-teal-900/40 dark:text-teal-300">
+                                                <span className="annotation accent shrink-0">
                                                     {index + 1}
                                                 </span>
                                                 <span>{step}</span>
@@ -150,7 +159,7 @@ export default function HomeServerPage() {
                                         href={service.github}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 rounded-md bg-slate-100 px-3 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                                        className="text-link"
                                     >
                                         <svg
                                             className="h-4 w-4"
