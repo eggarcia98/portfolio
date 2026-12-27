@@ -196,6 +196,17 @@ export async function getProfessionalProjects(): Promise<Project[]> {
     return getProjectsByType("professional");
 }
 
+export const atreonProject: Project = {
+    title: "Atreon",
+    summary:
+        "A desktop and mobile workspace for managing AI coding agents and skills, connecting Git repositories, and tracking work across sessions with Azure DevOps and Room Docs.",
+    tags: ["AI Agents", "Git Worktrees", "Azure DevOps", "Desktop", "Mobile"],
+    href: "/projects/personal/atreon",
+};
+
 export async function getPersonalProjects(): Promise<Project[]> {
-    return getProjectsByType("personal");
+    const projects = await getProjectsByType("personal");
+    return projects.some(({ href }) => href === atreonProject.href)
+        ? projects
+        : [atreonProject, ...projects];
 }
