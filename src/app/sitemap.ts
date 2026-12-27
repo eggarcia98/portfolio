@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "/projects/hl7-proxy",
         "/projects/odoo-middleware",
         "/projects/db-migration",
+        "/projects/personal/atreon",
         "/projects/personal/home-server",
         "/projects/personal/los-guayacos",
     ];
